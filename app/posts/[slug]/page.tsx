@@ -2,6 +2,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getPostBySlug, getAllPosts, getMetafieldValue } from '@/lib/cosmic'
+import { markdownToHtml } from '@/lib/markdown'
 import { formatDate } from '@/lib/utils'
 import CategoryBadge from '@/components/CategoryBadge'
 
@@ -28,7 +29,7 @@ export default async function PostPage({
   const category = post.metadata?.category
   const author = post.metadata?.author
   const title = getMetafieldValue(post.metadata?.title) || post.title
-  const content = getMetafieldValue(post.metadata?.content)
+  const content = markdownToHtml(getMetafieldValue(post.metadata?.content))
   const excerpt = getMetafieldValue(post.metadata?.excerpt)
   const date = formatDate(post.metadata?.published_date || post.created_at)
 
